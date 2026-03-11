@@ -1,0 +1,117 @@
+paths:
+
+  /todo-list/{list_id}:
+    get:
+      tags:
+      - Listenverwaltung
+      summary: Get all items from list
+      operationId: getList
+      parameters:
+      - name: list_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: List returned
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TodoEntry'
+        '404':
+          description: Invalid list id
+
+    delete:
+      tags:
+      - Listenverwaltung
+      summary: Delete list
+      operationId: deleteList
+      parameters:
+      - name: list_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '204':
+          description: List deleted
+        '404':
+          description: Invalid list id
+
+    post:
+      tags:
+      - Listenverwaltung
+      summary: Add entry to list
+      operationId: addEntry
+      parameters:
+      - name: list_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TodoEntry'
+      responses:
+        '201':
+          description: Entry created
+        '404':
+          description: Invalid list id
+
+  /todo-list:
+    post:
+      tags:
+      - Listenverwaltung
+      summary: Create list
+      operationId: createList
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TodoList'
+      responses:
+        '201':
+          description: List created
+
+  /entry/{entry_id}:
+    patch:
+      tags:
+      - Listenverwaltung
+      summary: Update entry
+      operationId: updateEntry
+      parameters:
+      - name: entry_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TodoEntry'
+      responses:
+        '200':
+          description: Entry updated
+        '404':
+          description: Invalid entry id
+
+    delete:
+      tags:
+      - Listenverwaltung
+      summary: Delete entry
+      operationId: deleteEntry
+      parameters:
+      - name: entry_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '204':
+          description: Entry deleted
